@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Animated gradient border */
+@keyframes gradient-x {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradient-x 3s ease infinite;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(16, 185, 129, 0.3);
+  color: white;
+}
+
+/* Hide default cursor on desktop when custom cursor is active */
+@media (min-width: 768px) {
+  .cursor-none {
+    cursor: none;
+  }
+
+  .cursor-none a,
+  .cursor-none button,
+  .cursor-none [data-hover] {
+    cursor: none;
+  }
+}
+
+/* Ensure cursor is visible on mobile */
+@media (max-width: 767px) {
+  .cursor-none {
+    cursor: auto;
+  }
+}
+
+/* Flip card effect */
+.flip-card {
+  perspective: 1000px;
+  background-color: transparent;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.25, 0.4, 0.25, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-front {
+  z-index: 2;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+  z-index: 1;
+}
+
+/* Marquee animation for tech logos */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Magnify effect on hover for interactive text */
+.cursor-none a,
+.cursor-none button,
+.cursor-none [data-hover] {
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.cursor-none a:hover,
+.cursor-none button:hover,
+.cursor-none [data-hover]:hover {
+  transform: scale(1.05);
+}
+
+/* Magnify effect for nav items */
+.cursor-none nav a:hover {
+  transform: scale(1.1);
+}
+
+/* Subtle text magnify for inline links */
+.cursor-none p a:hover,
+.cursor-none span a:hover {
+  transform: scale(1.03);
+  display: inline-block;
+}
+
